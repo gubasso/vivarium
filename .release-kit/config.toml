@@ -47,6 +47,9 @@ excluded_steps = {} # N: step = why this target does not run it; `rk setup check
 [setup.bot]
 app_id = "" # N: public App identifier; private credentials stay outside this file
 
+[landing.accepted_drift] # N: destination = { reason, sha256 }; a deliberate edit to a rendered file, reported and not judged while its bytes match
+".github/workflows/pr-title.yml" = { reason = "GitHub blocks pull_request_target on public repositories by default since 2026-12-02, so the rendered gate cannot start. These are the bytes that release-kit renders since 0.12.4, on the pull_request trigger. Remove this entry when the rk pin moves to 0.12.4 or newer.", sha256 = "5ac13447d4301cd8a1fade255456ab2f8f4c5102a3ee032de4aa41eafddde2ef" }
+
 [protection]
 trunk_ruleset = "master-protection" # N: trunk ruleset name
 safety_ruleset = "master-safety" # N: safety ruleset name, bypassed by nobody
