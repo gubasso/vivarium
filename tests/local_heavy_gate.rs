@@ -143,10 +143,9 @@ impl Drop for FabricatedDrive {
 /// A drive path that cannot be created, which is how every refusal trial below reaches the
 /// no-usable-drive branch.
 ///
-/// Set rather than unset on purpose. An unset variable makes `disk-preflight` read the developer's
-/// `$HOME/.config/project-env/vivarium.env`, so on a machine that has answered the drive question
-/// once, an "unconfigured" trial would find the real drive and assert nothing. A path under
-/// `/proc` is unusable on every Linux host and needs no fixture.
+/// Set rather than left alone on purpose. A developer can have the variable set in the shell that
+/// runs this suite, so a trial that passed nothing would inherit the real drive and assert nothing.
+/// A path under `/proc` is unusable on every Linux host and needs no fixture.
 const NO_USABLE_DRIVE: (&str, &str) = ("VIVARIUM_HEAVY_DRIVE", "/proc/vivarium-no-such-drive");
 
 /// `VIVARIUM_HEAVY_ON_HOST` is inherited like anything else, so a developer who exported it in the
@@ -304,6 +303,42 @@ fn an_unusable_drive_refuses_and_the_command_never_runs() {
             "the refusal does not name the {escape} escape:\n{stderr}"
         );
     }
+}
+
+#[test]
+fn an_unset_drive_refuses_and_names_the_variable() {
+    // The variable is removed rather than left alone, because the shell that runs this suite can
+    // have it set. The environment is the only source of the drive, so an unset variable must end
+    // in a refusal that tells the reader which one to set.
+    let output = Command::new(heavy_run())
+        .args([
+            "--need",
+            "0",
+            "--label",
+            "the gate's own trial",
+            "--",
+            "env",
+        ])
+        .env_remove("VIVARIUM_HEAVY_DRIVE")
+        .env(NO_INHERITED_WAIVER.0, NO_INHERITED_WAIVER.1)
+        .stdin(Stdio::null())
+        .output()
+        .expect("cannot execute heavy-run");
+
+    let stderr = stderr_of(&output);
+    assert_eq!(
+        output.status.code(),
+        Some(69),
+        "an unset drive must refuse: {stderr}"
+    );
+    assert!(
+        output.stdout.is_empty(),
+        "the command ran despite the refusal"
+    );
+    assert!(
+        stderr.contains("VIVARIUM_HEAVY_DRIVE names no drive in the environment"),
+        "the refusal does not name the missing variable:\n{stderr}"
+    );
 }
 
 #[test]

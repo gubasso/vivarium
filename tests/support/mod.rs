@@ -61,8 +61,7 @@ fn under_temp_root(path: &Path) -> bool {
 /// So the base is resolved rather than inherited, and the answer is the one
 /// `tests/host/disk-preflight --locate --images` already gives for the same question, in the same
 /// order — the configured drive when there is one, the state root otherwise, and never a temp
-/// root. Only the environment variable is read here; the untracked shell file `disk-preflight`
-/// also consults is a lane's concern, and this fallback is correct without it.
+/// root.
 fn fixture_base() -> io::Result<PathBuf> {
     if let Some(drive) = std::env::var_os("VIVARIUM_HEAVY_DRIVE").filter(|value| !value.is_empty())
     {
