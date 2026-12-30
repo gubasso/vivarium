@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.6](https://github.com/gubasso/vivarium/compare/v0.2.5...v0.2.6) - 2026-12-30
+
+### Fixed
+
+- *(deps)* move serde_json past RUSTSEC-2026-0649 ([#52](https://github.com/gubasso/vivarium/pull/52))
+
+### Other
+
+- *(dev-env)* read the heavy drive from the environment ([#51](https://github.com/gubasso/vivarium/pull/51))
+- *(dev-env)* read developer values outside checkout ([#50](https://github.com/gubasso/vivarium/pull/50))
+
 ## [0.2.5](https://github.com/gubasso/vivarium/compare/v0.2.4...v0.2.5) - 2026-11-22
 
 ### Added
