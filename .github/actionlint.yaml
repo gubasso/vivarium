@@ -10,3 +10,11 @@ paths:
     ignore:
       - 'shellcheck reported issue in this script: SC2086:.+'
       - 'shellcheck reported issue in this script: SC2129:.+'
+  # release-kit renders pr-title.yml. shellcheck 0.12 warns there that a pipe
+  # into `grep -q` races under pipefail (SC2337). GitHub runs a step that names
+  # no shell as `bash -e`, with no pipefail, so the race cannot occur. The
+  # devshell pins an older shellcheck, but prek puts the folder of a system go
+  # first on PATH, and a newer host shellcheck there wins.
+  .github/workflows/pr-title.yml:
+    ignore:
+      - 'shellcheck reported issue in this script: SC2337:.+'
